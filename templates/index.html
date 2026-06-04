@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Quality Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script type="importmap">
+    {
+      "imports": {
+        "@codemirror/state": "https://esm.sh/@codemirror/state",
+        "@codemirror/view": "https://esm.sh/@codemirror/view",
+        "@codemirror/commands": "https://esm.sh/@codemirror/commands",
+        "@codemirror/language": "https://esm.sh/@codemirror/language",
+        "@codemirror/lang-python": "https://esm.sh/@codemirror/lang-python",
+        "@codemirror/theme-one-dark": "https://esm.sh/@codemirror/theme-one-dark"
+      }
+    }
+    </script>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>AI Code Quality Assistant</h1>
+            <p class="subtitle">Automated analysis, test generation, and bug hunting powered by Gemini</p>
+            <div class="badges">
+                <span class="badge-feature">SOLID Analysis</span>
+                <span class="badge-feature">Test Generation</span>
+                <span class="badge-feature">Vulnerability Detection</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="tabs">
+            <button class="tab-btn active" data-target="tab-review">Code Review</button>
+            <button class="tab-btn" data-target="tab-tests">Test Generator</button>
+            <button class="tab-btn" data-target="tab-bugs">Bug Hunter</button>
+        </nav>
+
+        <section id="tab-review" class="tab-content active">
+            <div class="editor-header">
+                <h2>Target Code</h2>
+                <button class="example-btn" data-mode="review" data-editor="editor-review">Load Example</button>
+            </div>
+            <div id="editor-review" class="editor-wrapper"></div>
+            <button class="action-btn" data-mode="review" data-editor="editor-review" data-result="result-review">Analyze Code</button>
+            <div id="result-review" class="result-panel">
+                <div class="empty-state">Ready for analysis. Enter code above and click analyze.</div>
+            </div>
+        </section>
+
+        <section id="tab-tests" class="tab-content">
+            <div class="editor-header">
+                <h2>Target Code</h2>
+                <button class="example-btn" data-mode="tests" data-editor="editor-tests">Load Example</button>
+            </div>
+            <div id="editor-tests" class="editor-wrapper"></div>
+            <button class="action-btn" data-mode="tests" data-editor="editor-tests" data-result="result-tests">Generate Tests</button>
+            <div id="result-tests" class="result-panel">
+                <div class="empty-state">Ready for test generation. Enter code above and click generate.</div>
+            </div>
+        </section>
+
+        <section id="tab-bugs" class="tab-content">
+            <div class="editor-header">
+                <h2>Target Code</h2>
+                <button class="example-btn" data-mode="bugs" data-editor="editor-bugs">Load Example</button>
+            </div>
+            <div id="editor-bugs" class="editor-wrapper"></div>
+            <button class="action-btn" data-mode="bugs" data-editor="editor-bugs" data-result="result-bugs">Hunt Bugs</button>
+            <div id="result-bugs" class="result-panel">
+                <div class="empty-state">Ready for bug hunting. Enter code above and click hunt.</div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

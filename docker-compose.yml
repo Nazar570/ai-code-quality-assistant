@@ -1,0 +1,16 @@
+services:
+  web:
+    container_name: ai-code-quality-assistant
+    build: .
+    working_dir: /app
+    ports:
+      - "5001:5001"
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5001/health')"]
+      interval: 30s
+      timeout: 10s
+      start_period: 10s
+      retries: 3

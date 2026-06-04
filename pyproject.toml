@@ -1,0 +1,51 @@
+[project]
+name = "ai-code-quality-assistant"
+version = "0.1.0"
+description = "AI-powered code quality assistant using Flask and Gemini"
+authors = [{ name = "Nazar Suslyk" }]
+requires-python = ">=3.11"
+dependencies = [
+    "flask==3.0.2",
+    "requests==2.32.3",
+    "python-dotenv==1.0.1",
+    "pydantic-settings==2.2.1",
+    "pydantic==2.6.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.1.1",
+    "pytest-cov==4.1.0",
+    "ruff==0.3.2",
+    "black==24.2.0",
+    "mypy==1.9.0",
+    "pre-commit==3.6.2",
+    "types-requests==2.32.0.20240622",
+]
+
+[tool.black]
+line-length = 120
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "C90", "UP", "B"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q --cov=app --cov-report=term-missing"
+testpaths = ["tests"]
