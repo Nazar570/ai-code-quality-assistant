@@ -9,6 +9,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .
 
     strategy:
       fail-fast: false
@@ -39,4 +41,4 @@ jobs:
         run: mypy app
 
       - name: Pytest
-        run: pytest --cov=app --cov-report=term-missing
+        run: python -m pytest --cov=app --cov-report=term-missing
