@@ -11,6 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONPATH: .
+      GEMINI_API_KEY: test-api-key
+      SECRET_KEY: test-secret-key
+      MODEL_NAME: gemini-2.5-flash
 
     strategy:
       fail-fast: false
